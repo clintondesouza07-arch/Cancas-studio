@@ -1895,6 +1895,185 @@ html, body { max-width: 100%; overflow-x: hidden; }
 @media(max-width:767px){ .eqf{padding:22px 18px 24px;min-height:0;} .eqf-opt{font-size:14.5px;padding:14px;} .eqf-actions .eqf-next,.eqf-actions .eqf-skip{flex:1;} }
 .enq-body{white-space:pre-line;}
 </style>
+<style id="cui-css">
+.cui-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(17,18,20,.45);opacity:0;transition:opacity .15s ease;cursor:auto;}
+.cui-ov.in{opacity:1;}
+.cui-ov *{cursor:auto;}
+.cui-ov button,.cui-ov .cui-mbtn,.cui-ov .cui-cal-nav{cursor:pointer !important;}
+.cui-card{width:100%;max-width:420px;max-height:calc(100vh - 40px);overflow:auto;padding:22px;transform:translateY(6px) scale(.98);transition:transform .15s ease;box-sizing:border-box;}
+.cui-ov.in .cui-card{transform:none;}
+.cui-title{font-size:17px;font-weight:600;line-height:1.35;margin:0 0 6px;}
+.cui-msg{font-size:13.5px;line-height:1.55;margin:0 0 18px;white-space:pre-line;word-break:break-word;user-select:text;-webkit-user-select:text;}
+.cui-msg:empty{display:none;}
+.cui-inp{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:11px 13px;margin:0 0 18px;outline:none;user-select:text;-webkit-user-select:text;cursor:text !important;}
+.cui-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}
+.cui-btn{font:inherit;font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid transparent;line-height:1.2;}
+/* Admin (CRM) look */
+.cui-adm .cui-card{background:#fff;color:#111214;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);font-family:'Outfit','DM Sans',system-ui,-apple-system,sans-serif;}
+.cui-adm .cui-msg{color:#5b6068;}
+.cui-adm .cui-title+.cui-msg{margin-top:2px;}
+.cui-adm .cui-inp{background:#f5f6f7;border:1px solid #e4e6e9;border-radius:12px;color:#111214;}
+.cui-adm .cui-inp:focus{border-color:#111214;background:#fff;}
+.cui-adm .cui-inp.bad{border-color:#e5484d;}
+.cui-adm .cui-btn.pri{background:#111214;color:#fff;border-color:#111214;}
+.cui-adm .cui-btn.pri:hover{background:#2a2c30;}
+.cui-adm .cui-btn.dng{background:#e5484d;color:#fff;border-color:#e5484d;}
+.cui-adm .cui-btn.dng:hover{background:#d93036;}
+.cui-adm .cui-btn.sec{background:#fff;color:#3a3f45;border-color:#e4e6e9;}
+.cui-adm .cui-btn.sec:hover{background:#f5f6f7;color:#111214;}
+.cui-adm .cui-btn:focus-visible{outline:2px solid #d4f53a;outline-offset:2px;}
+/* Public site look */
+.cui-pub{background:rgba(4,4,10,.7);}
+.cui-pub .cui-card{background:#111120;color:#fff;border:1px solid rgba(0,212,255,.25);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);font-family:'DM Sans',system-ui,sans-serif;}
+.cui-pub .cui-title{font-weight:700;}
+.cui-pub .cui-msg{color:#a8a8c0;}
+.cui-pub .cui-inp{background:#0b0b16;border:1px solid rgba(255,255,255,.12);border-radius:3px;color:#fff;}
+.cui-pub .cui-inp:focus{border-color:#00d4ff;}
+.cui-pub .cui-btn{border-radius:3px;text-transform:uppercase;letter-spacing:1.2px;font-size:11px;font-weight:700;}
+.cui-pub .cui-btn.pri{background:#00d4ff;color:#000;}
+.cui-pub .cui-btn.dng{background:#e5484d;color:#fff;}
+.cui-pub .cui-btn.sec{background:transparent;color:#00d4ff;border-color:#00d4ff;}
+/* Month picker */
+.cui-mp{position:relative;display:inline-block;}
+.cui-mp-btn{display:inline-flex;align-items:center;gap:8px;min-width:150px;justify-content:space-between;background:#f5f6f7;border:1px solid #e4e6e9;color:#111214;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer !important;}
+.cui-mp-btn.empty{color:#8a8f96;}
+.cui-mp-btn:hover{border-color:#cfd3d8;}
+.cui-mp-btn svg{flex-shrink:0;opacity:.6;}
+.cui-mp-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:5;background:#fff;border:1px solid #e4e6e9;border-radius:14px;box-shadow:0 12px 36px rgba(16,24,40,.16);padding:12px;width:244px;box-sizing:border-box;}
+.cui-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:600;font-size:14px;color:#111214;}
+.cui-cal-nav{border:1px solid #e4e6e9;background:#fff;border-radius:8px;width:30px;height:30px;font-size:15px;line-height:1;color:#111214;}
+.cui-cal-nav:hover{background:#f5f6f7;}
+.cui-cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.cui-mbtn{border:1px solid transparent;background:#f5f6f7;border-radius:9px;padding:9px 0;font:inherit;font-size:12.5px;color:#3a3f45;text-align:center;}
+.cui-mbtn:hover{border-color:#cfd3d8;color:#111214;}
+.cui-mbtn.has{background:#eef7c9;color:#111214;font-weight:600;}
+.cui-mbtn.sel{background:#111214;color:#fff;font-weight:600;}
+.cui-mbtn.inr{background:#d4f53a;color:#111214;}
+.cui-cal-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;}
+.cui-cal-foot button{background:none;border:none;font:inherit;color:#2f6fed;padding:4px 2px;}
+</style>
+<script>
+/* ============ CANCAS UI DIALOGS (Dec 2026) ============
+   One look for every pop-up: CUI.alert / CUI.confirm / CUI.prompt return Promises.
+   window.alert is routed here too, so every message matches the site. */
+(function(){
+  var stack=[];
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function isAdm(){ var b=document.body; if(!b) return false; if(b.classList.contains('adm')) return true; var p=document.getElementById('admin-panel'); return !!(p && p.classList.contains('open')); }
+  function split(msg, o){
+    msg=String(msg==null?'':msg);
+    if(o.title!==undefined) return {t:o.title, m:msg};
+    var i=msg.indexOf('\n\n');
+    if(i>0 && i<=110) return {t:msg.slice(0,i), m:msg.slice(i+2)};
+    if(msg.length<=90 && msg.indexOf('\n')<0) return {t:msg, m:''};
+    return {t:'', m:msg};
+  }
+  function open(kind, msg, o){
+    o=o||{};
+    return new Promise(function(resolve){
+      var parts=split(msg,o), ov=document.createElement('div');
+      ov.className='cui-ov '+(isAdm()?'cui-adm':'cui-pub');
+      ov.setAttribute('role', kind==='alert'?'alertdialog':'dialog'); ov.setAttribute('aria-modal','true');
+      var okTxt=o.ok||(kind==='confirm'?'Yes, continue':'OK'), cancelTxt=(o.cancel===null)?null:(o.cancel||(kind==='alert'?null:'Cancel'));
+      ov.innerHTML='<div class="cui-card">'
+        +(parts.t?'<div class="cui-title">'+esc(parts.t)+'</div>':'')
+        +'<div class="cui-msg">'+esc(parts.m)+'</div>'
+        +(kind==='prompt'?'<input class="cui-inp" type="'+(o.type||'text')+'"'+(o.placeholder?' placeholder="'+esc(o.placeholder)+'"':'')+(o.readonly?' readonly':'')+(o.inputmode?' inputmode="'+o.inputmode+'"':'')+' autocomplete="off">':'')
+        +'<div class="cui-btns">'+(cancelTxt?'<button type="button" class="cui-btn sec" data-c>'+esc(cancelTxt)+'</button>':'')
+        +'<button type="button" class="cui-btn '+(o.danger?'dng':'pri')+'" data-ok>'+esc(okTxt)+'</button></div></div>';
+      document.body.appendChild(ov);
+      var inp=ov.querySelector('.cui-inp'), okB=ov.querySelector('[data-ok]'), cB=ov.querySelector('[data-c]');
+      if(inp){ inp.value=(o.value==null?'':String(o.value)); }
+      var prevFocus=document.activeElement, done=false;
+      function finish(val){
+        if(done) return; done=true;
+        window.removeEventListener('keydown', onKey, true);
+        ov.classList.remove('in'); setTimeout(function(){ ov.remove(); }, 160);
+        stack=stack.filter(function(x){ return x!==ov; });
+        try{ if(prevFocus && prevFocus.focus && document.contains(prevFocus)) prevFocus.focus(); }catch(e){}
+        resolve(val);
+      }
+      function ok(){
+        if(kind==='prompt'){
+          var v=inp.value;
+          if(o.validate){ var err=o.validate(v); if(err){ inp.classList.add('bad'); var m=ov.querySelector('.cui-msg'); m.textContent=err; m.style.color='#e5484d'; inp.focus(); return; } }
+          finish(v);
+        } else finish(kind==='confirm'?true:undefined);
+      }
+      function cancel(){ finish(kind==='prompt'?null:(kind==='confirm'?false:undefined)); }
+      function onKey(e){
+        if(stack[stack.length-1]!==ov) return;
+        e.stopPropagation();
+        if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); cancel(); }
+        else if(e.key==='Enter' && !e.shiftKey && (document.activeElement===inp || document.activeElement===okB || !ov.contains(document.activeElement))){ e.preventDefault(); e.stopPropagation(); ok(); }
+        else if(e.key==='Tab'){ var f=[inp,cB,okB].filter(Boolean), i=f.indexOf(document.activeElement); e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); }
+      }
+      okB.onclick=ok; if(cB) cB.onclick=cancel;
+      ov.addEventListener('mousedown',function(e){ if(e.target===ov && kind!=='alert' && !o.sticky) ov._down=true; });
+      ov.addEventListener('click',function(e){ if(e.target===ov && ov._down) cancel(); ov._down=false; });
+      window.addEventListener('keydown', onKey, true);
+      stack.push(ov);
+      requestAnimationFrame(function(){ ov.classList.add('in'); });
+      setTimeout(function(){ if(inp){ inp.focus(); if(o.select!==false) inp.select(); } else if(o.danger && cB){ cB.focus(); } else okB.focus(); }, 30);
+    });
+  }
+  var CUI={
+    alert:function(msg,o){ return open('alert',msg,o); },
+    confirm:function(msg,o){ return open('confirm',msg,o); },
+    prompt:function(msg,value,o){ o=o||{}; o.value=value; return open('prompt',msg,o); },
+    copy:function(text,label){ return open('prompt',label||'Copy this',{value:text,readonly:true,ok:'Done',cancel:null,title:label||'Copy this'}); }
+  };
+  window.CUI=CUI;
+  window._nativeAlert=window.alert;
+  window.alert=function(msg){ CUI.alert(msg); };
+
+  /* ---- Month picker: a calendar button that works in every browser (Safari has no month input) ----
+     CUI.monthPicker(hostEl, {value:'2026-11', placeholder:'Any month', marks:{'2026-11':1}, onChange:fn})
+     returns {get(), set(v), setMarks(m), setRange(a,b)} */
+  var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MNL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function lbl(v){ if(!v) return ''; var p=v.split('-'); return MNL[+p[1]-1]+' '+p[0]; }
+  var openPop=null;
+  document.addEventListener('mousedown',function(e){ if(openPop && !openPop.host.contains(e.target)) openPop.close(); },true);
+  document.addEventListener('keydown',function(e){ if(openPop && e.key==='Escape'){ e.stopPropagation(); openPop.close(); } },true);
+  CUI.monthLabel=lbl;
+  CUI.monthPicker=function(host, o){
+    o=o||{}; var val=o.value||'', marks=o.marks||{}, rng=[null,null], year=(val?+val.slice(0,4):new Date().getFullYear());
+    host.classList.add('cui-mp'); host.innerHTML='<button type="button" class="cui-mp-btn"><span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></button>';
+    var btn=host.firstChild, pop=null;
+    function paint(){ btn.firstChild.textContent=val?lbl(val):(o.placeholder||'Pick a month'); btn.classList.toggle('empty',!val); }
+    function draw(){
+      if(!pop) return;
+      var h='<div class="cui-cal-head"><button type="button" class="cui-cal-nav" data-y="-1" aria-label="Previous year">&#8249;</button><span>'+year+'</span><button type="button" class="cui-cal-nav" data-y="1" aria-label="Next year">&#8250;</button></div><div class="cui-cal-grid">';
+      for(var m=0;m<12;m++){
+        var k=year+'-'+String(m+1).padStart(2,'0'), cls='cui-mbtn';
+        if(k===val) cls+=' sel'; else if(rng[0]&&rng[1]&&k>=rng[0]&&k<=rng[1]) cls+=' inr'; else if(marks[k]) cls+=' has';
+        h+='<button type="button" class="'+cls+'" data-m="'+k+'">'+MN[m]+'</button>';
+      }
+      h+='</div><div class="cui-cal-foot"><button type="button" data-clear>Clear</button><button type="button" data-this>This month</button></div>';
+      pop.innerHTML=h;
+    }
+    function close(){ if(pop){ pop.remove(); pop=null; } if(openPop&&openPop.host===host) openPop=null; }
+    function set(v,fire){ val=v||''; if(val) year=+val.slice(0,4); paint(); draw(); if(fire && o.onChange) o.onChange(val); }
+    btn.onclick=function(){
+      if(pop){ close(); return; } if(openPop) openPop.close();
+      pop=document.createElement('div'); pop.className='cui-mp-pop'; host.appendChild(pop); draw();
+      var r=pop.getBoundingClientRect(); if(r.right>window.innerWidth-8){ pop.style.left='auto'; pop.style.right='0'; }
+      openPop={host:host,close:close};
+      pop.onclick=function(e){
+        var t=e.target.closest('button'); if(!t) return;
+        if(t.hasAttribute('data-y')){ year+= +t.getAttribute('data-y'); draw(); return; }
+        if(t.hasAttribute('data-m')){ set(t.getAttribute('data-m'),true); close(); return; }
+        if(t.hasAttribute('data-clear')){ set('',true); close(); return; }
+        if(t.hasAttribute('data-this')){ var d=new Date(); set(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),true); close(); }
+      };
+    };
+    paint();
+    return { get:function(){ return val; }, set:function(v){ set(v,false); }, setMarks:function(m){ marks=m||{}; draw(); }, setRange:function(a,b){ rng=[a,b]; draw(); } };
+  };
+})();
+</script>
+
 </head>
 <body>
 <!-- SEO: single h1 on page is the hero heading below — no duplicate needed -->
@@ -3278,8 +3457,8 @@ _checkAdminHash();
 // Real authentication is wired in _patchAdminForCrm() below (Supabase Auth).
 // This stub is replaced on load; it holds no credentials.
 function doAdminLogin(){ alert('Login service is still loading. Please try again in a moment.'); }
-function closeAdmin(){
-  try{ if(typeof SYNC!=='undefined' && SYNC.pending().length && !confirm('Some changes are not saved to the cloud yet. They stay on this device and will be sent next time you log in here.\n\nExit anyway?')) return; }catch(e){}
+function closeAdmin(force){
+  try{ if(force!==true && typeof SYNC!=='undefined' && SYNC.pending().length){ CUI.confirm('They stay on this device and will be sent next time you log in here.',{title:'Some changes are not saved to the cloud yet',ok:'Exit anyway',cancel:'Stay'}).then(function(ok){ if(ok) window.closeAdmin(true); }); return; } }catch(e){}
   document.getElementById('admin-panel').classList.remove('open');
   try { var sb = getSB(); if(sb) sb.auth.signOut(); } catch(e){}
 }
@@ -5014,10 +5193,14 @@ function renderAttentionStrip(){
 function snoozeAttention(clientId, type){
   var flagKey = ATTN_FLAG_KEY[type];
   if(!flagKey) return;
-  var days = prompt('Snooze this for how many days?','3');
+  CUI.prompt('It comes back on your list after this many days.','3',{title:'Snooze for how many days?',ok:'Snooze',type:'text',inputmode:'numeric',validate:function(v){ var n=parseInt(v,10); return (!n||n<1)?'Enter a number of days, 1 or more.':''; }}).then(function(days){
   if(days===null) return;
   days = parseInt(days,10);
   if(!days || days<1) return;
+  _snoozeApply(clientId, flagKey, days);
+  });
+}
+function _snoozeApply(clientId, flagKey, days){
   CRM.load();
   var c = CRM.get(clientId);
   if(!c) return;
@@ -6022,7 +6205,10 @@ function archiveClient(){
   var c = CRM.get(CRM.currentId);
   if(!c) return;
   var nm = c.biz || c.name || 'this client';
-  if(!confirm('Archive "'+nm+'"?\n\nIt will be hidden from your client lists, dashboard and alerts. All data, invoices and payments are kept, and you can restore it any time from Settings > Archived clients.\n\nNote: archiving does not stop monthly billing. To stop billing, set an End Date on the client first.')) return;
+  CUI.confirm('It will be hidden from your client lists, dashboard and alerts. All data, invoices and payments are kept, and you can restore it any time from Settings > Archived clients.\n\nArchiving does not stop monthly billing. To stop billing, set an End Date on the client first.',{title:'Archive "'+nm+'"?',ok:'Archive'}).then(function(ok){ if(ok) _archiveApply(c); });
+}
+function _archiveApply(c){
+  CRM.load(); c = CRM.get(c.id) || c;
   c.archived = true;
   c.archivedAt = new Date().toISOString();
   c.updated = Date.now();
@@ -6044,9 +6230,9 @@ function permanentDeleteClient(id){
   CRM.load();
   var c = CRM.get(id); if(!c) return false;
   var nm = String(c.biz || c.name || '').trim();
-  var typed = prompt('Permanently delete "'+nm+'" from your CRM?\nIts last saved copy is kept in Save history, so it can be restored later from Settings, Archived clients.\n\nType the client name exactly to confirm:');
-  if(typed === null) return false;
-  if(typed.trim() !== nm){ alert('The name did not match, nothing was deleted.'); return false; }
+  return CUI.prompt('Its last saved copy is kept in Save history, so it can be restored later from Settings, Archived clients.\n\nType the client name exactly to confirm.','',{title:'Permanently delete "'+nm+'"?',ok:'Delete client',danger:true,placeholder:nm,validate:function(v){ return v.trim()!==nm?'The name does not match yet. Type it exactly as shown.':''; }}).then(function(typed){
+  if(typed === null || typed.trim() !== nm) return false;
+  CRM.load();
   CRM.clients = CRM.clients.filter(function(x){ return x.id!==id; });
   CRM.save();
   SYNC.remove(id);
@@ -6054,6 +6240,7 @@ function permanentDeleteClient(id){
   renderCrmGrid();
   try{ refreshAttention(); }catch(e){}
   return true;
+  });
 }
 // Kept for safety: any old call now goes through the typed-name check.
 function deleteClient(){ if(CRM.currentId) permanentDeleteClient(CRM.currentId); }
@@ -6091,7 +6278,8 @@ function closeCrmProfile(force){
   }
   var id=CRM.currentId;
   if(id && (SYNC.isPending(id) || SYNC.conflicts[String(id)])){
-    if(!confirm('This client\'s latest changes are not saved to the cloud yet.\n\nThey are kept safely on this device and will be sent automatically when the connection works. Close anyway?')) return;
+    CUI.confirm('They are kept safely on this device and will be sent automatically when the connection works.',{title:'Latest changes are not in the cloud yet',ok:'Close anyway',cancel:'Keep open'}).then(function(ok){ if(ok){ profSyncMsg(''); document.getElementById('crm-profile-modal').classList.remove('open'); } });
+    return;
   }
   profSyncMsg('');
   document.getElementById('crm-profile-modal').classList.remove('open');
@@ -6880,7 +7068,7 @@ function autoBackupOnSave() {
   }
   function slimData(d){ return {clientName:d.clientName,clientLocation:d.clientLocation,packageName:d.packageName,total:d.total,monthly:d.monthly,deposit:d.deposit,balance:d.balance,agreementDate:d.agreementDate,tpl:3}; }
   function shortId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,10); }
-  function copyText(t){ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert("Copied.");},function(){window.prompt("Copy:",t);}); }
+  function copyText(t){ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ try{ showToast("Copied"); }catch(e){ CUI.alert("Copied."); } },function(){ CUI.copy(t,"Copy this"); }); }
   // Store agreement in Supabase and return a SHORT link (sign.html?id=xxx).
   // Security fix A: no long-link fallback any more (sign.html no longer accepts them) — if the save fails, resolve(null).
   function createSignLink(d){
@@ -6984,7 +7172,7 @@ function autoBackupOnSave() {
           wrap.style.cssText="margin-top:10px;padding:10px;border:1px solid #fbf1e2;background:rgba(183,121,31,.08);border-radius:8px;";
           wrap.innerHTML='<div style="color:#b7791f;font-size:12px;margin-bottom:8px;">Already signed by '+escHTML(row.signed_name||"")+(row.signed_title?(" ("+escHTML(row.signed_title)+")"):"")+(when?(" on "+when):"")+'. Their original link:<br><span style="color:#3a3f45;word-break:break-all;">'+existingLink+'</span></div>';
           wrap.appendChild(dangerBtn("Reset Signature",function(){
-            if(!confirm("This permanently erases the current signature and lets the client sign again using their original link. This cannot be undone. Continue?")) return;
+            CUI.confirm("This permanently erases the current signature and lets the client sign again using their original link. This cannot be undone.",{title:"Reset this signature?",ok:"Reset signature",danger:true}).then(function(ok){ if(!ok) return;
             sbCheck.rpc("reset_agreement",{p_id:row.id}).then(function(r){
               if(r&&r.error){ alert("Reset failed: "+r.error.message); return; }
               if(r&&r.data==="not-found"){ alert("Could not find that agreement anymore, it may already have been reset."); }
@@ -6992,6 +7180,7 @@ function autoBackupOnSave() {
               wrap.remove();
               try{ if(typeof refreshAgreementStatus==="function") refreshAgreementStatus(); }catch(e){}
             },function(){ alert("Reset failed."); });
+            });
           }));
           box.appendChild(wrap);
         });
@@ -7013,32 +7202,64 @@ function autoBackupOnSave() {
      +'    <button onclick="document.getElementById(\'cancas-ih\').style.display=\'none\'" style="background:#e6e8eb;color:#16181b;border:none;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer;">× Close</button>'
      +'  </div>'
      +'  <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #e6e8eb;color:#6b7077;font-size:11px;">'
-     +'    <label>FROM<br><input type="month" id="ih-from" style="background:#f5f6f7;border:1px solid #dcdfe3;color:#16181b;border-radius:7px;padding:8px 10px;color-scheme:light;"></label>'
-     +'    <label>TO<br><input type="month" id="ih-to" style="background:#f5f6f7;border:1px solid #dcdfe3;color:#16181b;border-radius:7px;padding:8px 10px;color-scheme:light;"></label>'
-     +'    <button id="ih-clear" style="background:#e6e8eb;color:#16181b;border:none;border-radius:8px;padding:10px 12px;font-weight:700;cursor:pointer;">Show all</button>'
-     +'    <button id="ih-combine" style="margin-left:auto;background:#111214;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;">Combine into one PDF</button>'
+     +'    <div><div style="margin-bottom:4px;">FROM</div><div id="ih-from"></div></div>'
+     +'    <div><div style="margin-bottom:4px;">TO</div><div id="ih-to"></div></div>'
+     +'    <button id="ih-clear" style="background:#e6e8eb;color:#16181b;border:none;border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;">Show all</button>'
+     +'    <button id="ih-unpaid" style="background:#fff;color:#16181b;border:1px solid #dcdfe3;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;">Select unpaid</button>'
+     +'    <button id="ih-combine" style="margin-left:auto;background:#111214;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;">Make one invoice</button>'
      +'    <div id="ih-count" style="width:100%;color:#6b7077;font-size:12px;"></div>'
      +'  </div>'
      +'  <div id="ih-list" style="flex:1;overflow:auto;padding:8px 16px;color:#16181b;font-size:13px;"></div>'
      +'</div>';
     document.body.appendChild(m);
-    document.getElementById("ih-from").addEventListener("change", applyInvoiceHistoryFilter);
-    document.getElementById("ih-to").addEventListener("change", applyInvoiceHistoryFilter);
-    document.getElementById("ih-clear").onclick=function(){ document.getElementById("ih-from").value=""; document.getElementById("ih-to").value=""; applyInvoiceHistoryFilter(); };
-    document.getElementById("ih-combine").onclick=function(){ if(!ihFiltered.length){ alert("No invoices in this range."); return; } showCombined(CRM.currentId, ihFiltered, document.getElementById("ih-from").value, document.getElementById("ih-to").value); };
+    ihFromP = CUI.monthPicker(document.getElementById("ih-from"), {placeholder:"Any month", onChange:function(){ ihSel={}; applyInvoiceHistoryFilter(); }});
+    ihToP   = CUI.monthPicker(document.getElementById("ih-to"),   {placeholder:"Any month", onChange:function(){ ihSel={}; applyInvoiceHistoryFilter(); }});
+    document.getElementById("ih-clear").onclick=function(){ ihFromP.set(""); ihToP.set(""); ihSel={}; applyInvoiceHistoryFilter(); };
+    document.getElementById("ih-unpaid").onclick=function(){
+      var st=ihStatus(), any=false; ihSel={};
+      ihFiltered.forEach(function(r){ var x=st[r.invoice_no]; if(x && x.due>0.004){ ihSel[r.id]=1; any=true; } });
+      if(!any){ CUI.alert("Nothing unpaid in this list.", {title:"All paid"}); }
+      renderInvoiceHistoryRows(ihFiltered); ihCountText();
+    };
+    document.getElementById("ih-combine").onclick=function(){
+      var picked=ihFiltered.filter(function(r){ return ihSel[r.id]; }), rows=picked.length?picked:ihFiltered;
+      if(!rows.length){ CUI.alert("There are no invoices in this range.", {title:"Nothing to combine"}); return; }
+      var ms=rows.map(billMonth).sort();
+      showCombined(CRM.currentId, rows, picked.length?ms[0]:ihRange()[0]||ms[0], picked.length?ms[ms.length-1]:ihRange()[1]||ms[ms.length-1]);
+    };
+  }
+  var ihFromP=null, ihToP=null, ihSel={};
+  // The month an invoice is FOR: monthly hosting uses its billing period ("December 2026"),
+  // everything else uses the date it was issued.
+  function billMonth(r){
+    var lab=String((r&&(r.period_label||(r.data&&r.data.period)))||"").trim(), m=lab.match(/^([A-Za-z]+)\s+(\d{4})$/);
+    if(m){ var i=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(m[1].slice(0,3).toLowerCase()); if(i>-1) return m[2]+"-"+String(i+1).padStart(2,"0"); }
+    return monthKey(new Date(r.created_at));
+  }
+  function ihRange(){ var a=ihFromP?ihFromP.get():"", b=ihToP?ihToP.get():""; if(a&&b&&a>b){ var t=a; a=b; b=t; } return [a,b]; }
+  function ihStatus(){ var stat={}; try{ var cc=CRM.get(CRM.currentId); if(cc && _invCache.rows){ buildLedger(cc,_invCache.rows).charges.forEach(function(ch){ if(ch.ref) ch.ref.split(", ").forEach(function(rf){ var o=stat[rf]||{due:0}; o.due+=ch.due; stat[rf]=o; }); }); } }catch(e){} return stat; }
+  function ihCountText(){
+    var cnt=document.getElementById("ih-count"); if(!cnt) return;
+    var picked=ihFiltered.filter(function(r){ return ihSel[r.id]; }), list=picked.length?picked:ihFiltered;
+    var total=list.reduce(function(s,r){ return s+lnum(r.amount); },0), rg=ihRange();
+    cnt.textContent = picked.length
+      ? (picked.length+" selected, total AED "+money(total)+". Make one invoice uses only the ticked ones.")
+      : (ihFiltered.length+" invoice"+(ihFiltered.length===1?"":"s")+", total AED "+money(total)+((rg[0]||rg[1])?"":". Tick the months you want, or pick a From and To month."));
+    var b=document.getElementById("ih-combine"); if(b) b.textContent = picked.length ? ("Make one invoice ("+picked.length+")") : "Make one invoice";
   }
   function invoiceHistoryOpen(){ var m=document.getElementById("cancas-ih"); return m && m.style.display==="flex"; }
   function renderInvoiceHistoryRows(rows){
     var list=document.getElementById("ih-list"); if(!list) return;
     if(!rows.length){ list.innerHTML='<div style="color:#6b7077;padding:20px 0;text-align:center;">No invoices in this range.</div>'; return; }
-    var stat={}; try{ var cc=CRM.get(CRM.currentId); if(cc && _invCache.rows){ buildLedger(cc,_invCache.rows).charges.forEach(function(ch){ if(ch.ref) ch.ref.split(", ").forEach(function(rf){ var o=stat[rf]||{due:0}; o.due+=ch.due; stat[rf]=o; }); }); } }catch(e){}
+    var stat=ihStatus();
     list.innerHTML = rows.map(function(r,i){
       var st=stat[r.invoice_no], chip = st ? (st.due<=0.004 ? '<span style="background:rgba(22,163,74,.12);color:#16a34a;border-radius:10px;padding:2px 8px;font-size:10px;font-weight:700;margin-left:6px;">PAID</span>' : '<span style="background:rgba(229,72,77,.12);color:#d93036;border-radius:10px;padding:2px 8px;font-size:10px;font-weight:700;margin-left:6px;">DUE AED '+money(st.due)+'</span>') : '';
       var when = r.period_label || (r.created_at ? new Date(r.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "");
       var kindLabel = r.kind==="monthly" ? "Monthly" : r.kind==="final" ? "Final" : "Project";
       return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e6e8eb;">'
+        +'<label style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer;"><input type="checkbox" data-ih-sel="'+i+'"'+(ihSel[r.id]?' checked':'')+' style="width:18px;height:18px;accent-color:#111214;flex-shrink:0;cursor:pointer;">'
         +'<div><div style="font-weight:700;">'+escHTML(r.invoice_no)+chip+'</div>'
-        +'<div style="color:#6b7077;font-size:12px;">'+kindLabel+', '+when+', AED '+Number(r.amount||0).toLocaleString("en-US",{minimumFractionDigits:2})+'</div></div>'
+        +'<div style="color:#6b7077;font-size:12px;">'+kindLabel+', '+when+', AED '+Number(r.amount||0).toLocaleString("en-US",{minimumFractionDigits:2})+'</div></div></label>'
         +'<div style="display:flex;gap:8px;flex-shrink:0;">'
         +'<button data-ih-idx="'+i+'" style="background:#111214;color:#fff;border:none;border-radius:8px;padding:11px 14px;font-weight:800;cursor:pointer;">PDF</button>'
         +'<button data-ih-del="'+i+'" title="Delete this invoice record" style="background:#fdeeee;color:#d93036;border:1px solid #f3c4c4;border-radius:8px;padding:11px 12px;font-weight:800;cursor:pointer;">&times;</button>'
@@ -7050,20 +7271,26 @@ function autoBackupOnSave() {
     Array.prototype.forEach.call(list.querySelectorAll("[data-ih-del]"), function(btn){
       btn.onclick = function(){ deleteHistoryInvoice(rows[Number(btn.getAttribute("data-ih-del"))]); };
     });
+    Array.prototype.forEach.call(list.querySelectorAll("[data-ih-sel]"), function(cb){
+      cb.onchange = function(){ var r=rows[Number(cb.getAttribute("data-ih-sel"))]; if(cb.checked) ihSel[r.id]=1; else delete ihSel[r.id]; ihCountText(); };
+    });
   }
   // Removes a permanent invoice record — for cleaning up duplicates or mistakes
   // (e.g. an invoice created by accident, or one previewed multiple times before
   // the "preview shouldn't save" fix). Confirms first; this cannot be undone.
   function deleteHistoryInvoice(row){
     if(!row || !row.id) return;
-    if(!confirm("Delete invoice "+(row.invoice_no||"")+" (AED "+Number(row.amount||0).toLocaleString("en-US",{minimumFractionDigits:2})+")? This cannot be undone.")) return;
+    CUI.confirm("This removes the invoice record for good and cannot be undone.", {title:"Delete invoice "+(row.invoice_no||"")+" (AED "+Number(row.amount||0).toLocaleString("en-US",{minimumFractionDigits:2})+")?", ok:"Delete invoice", danger:true}).then(function(ok){
+    if(!ok) return;
     var sb=(typeof getSB==="function")?getSB():null;
     if(!sb) return;
     sb.from('invoices').delete().eq('id', row.id).then(function(res){
       if(res && res.error){ alert("Delete failed: "+res.error.message); return; }
       ihRows = ihRows.filter(function(r){ return r.id!==row.id; });
+      delete ihSel[row.id];
       applyInvoiceHistoryFilter();
       try{ if(typeof calcPending==="function") calcPending(); }catch(e){}
+    });
     });
   }
   function downloadHistoryInvoice(row){
@@ -7081,18 +7308,18 @@ function autoBackupOnSave() {
   }
   var ihFiltered = [];
   function applyInvoiceHistoryFilter(){
-    var from = document.getElementById("ih-from").value, to = document.getElementById("ih-to").value;
-    if(from && to && from>to){ var t=from; from=to; to=t; }
+    var rg=ihRange(), from=rg[0], to=rg[1];
     ihFiltered = ihRows.filter(function(r){
-      var m = monthKey(new Date(r.created_at));
+      var m = billMonth(r);
       if(from && m<from) return false;
       if(to && m>to) return false;
       return true;
     });
-    var total = ihFiltered.reduce(function(s,r){ return s+lnum(r.amount); },0);
-    var cnt=document.getElementById("ih-count");
-    if(cnt) cnt.textContent = ihFiltered.length+" invoice"+(ihFiltered.length===1?"":"s")+", total AED "+money(total)+((from||to)?"":", pick a From and To range to combine just those months");
+    var marks={}; ihRows.forEach(function(r){ marks[billMonth(r)]=1; });
+    if(ihFromP){ ihFromP.setMarks(marks); ihFromP.setRange(from,to); }
+    if(ihToP){ ihToP.setMarks(marks); ihToP.setRange(from,to); }
     renderInvoiceHistoryRows(ihFiltered);
+    ihCountText();
   }
   function loadInvoiceHistory(clientName){
     var sb=(typeof getSB==="function")?getSB():null;
@@ -7112,6 +7339,7 @@ function autoBackupOnSave() {
     var d=collect(); if(!need(d))return;
     ensureInvoiceHistoryModal();
     document.getElementById("ih-title").textContent = "Invoice history for " + (d.clientName||"");
+    ihSel={}; if(ihFromP) ihFromP.set(""); if(ihToP) ihToP.set("");
     document.getElementById("cancas-ih").style.display = "flex";
     loadInvoiceHistory(d.clientName);
   }
@@ -7247,10 +7475,11 @@ function autoBackupOnSave() {
   }
   function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
   function buildCombinedDoc(c, L, rows, fromM, toM){
-    rows = rows.slice().sort(function(a,b){ return invDate(a)-invDate(b); });
+    var bm=function(r){ var lab=String(r.period_label||"").match(/^([A-Za-z]+)\s+(\d{4})$/); if(lab){ var i=MON.map(function(x){return x.toLowerCase();}).indexOf(lab[1].slice(0,3).toLowerCase()); if(i>-1) return lab[2]+"-"+String(i+1).padStart(2,"0"); } return monthKey(invDate(r)); };
+    rows = rows.slice().sort(function(a,b){ return bm(a).localeCompare(bm(b)) || (invDate(a)-invDate(b)); });
     var refs={}; L.charges.forEach(function(ch){ if(!ch.ref) return; ch.ref.split(", ").forEach(function(r){ refs[r]=refs[r]||{paid:0,amount:0}; refs[r].paid+=ch.paid; refs[r].amount+=ch.amount; }); });
     var body=[[th("INVOICE"),th("DESCRIPTION"),th("DATE"),th("AMOUNT",1),th("PAID",1),th("BALANCE",1)]], tot=0, paid=0;
-    rows.slice().sort(function(a,b){ return invDate(a)-invDate(b); }).forEach(function(r){
+    rows.forEach(function(r){
       var amt=lnum(r.amount), p=refs[r.invoice_no]?Math.min(amt, r2(refs[r.invoice_no].paid)):0, due=r2(amt-p);
       var desc = r.kind==="monthly" ? ("Hosting for "+(r.period_label||"")) : r.kind==="final" ? "Final invoice" : (pkgText((r.data&&r.data.packageName)||c.package||"")+" website");
       tot+=amt; paid+=p;
@@ -7260,8 +7489,10 @@ function autoBackupOnSave() {
     function mLabel(m){ if(!m) return ""; var p=m.split("-"); return new Date(+p[0],+p[1]-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"}); }
     var periodTxt = (fromM||toM) ? ((mLabel(fromM)||"Start")+" to "+(mLabel(toM)||"Today")) : "All invoices";
     var first=rows.length?rows[0].invoice_no:"", nos=rows.map(function(r){return r.invoice_no;}).filter(Boolean);
-    var content = docHead("INVOICE", [["Combined invoice",nos.length>1?(nos[0]+" to "+nos[nos.length-1]):(nos[0]||"")],["Period",periodTxt],["Date",fmtD(new Date())]], c).concat([
-      {text:"This invoice combines "+rows.length+" invoice"+(rows.length===1?"":"s")+" for the period above.",fontSize:9,color:GREY,margin:[0,0,0,6]},
+    if(fromM && toM && fromM===toM) periodTxt=mLabel(fromM);
+    var nosTxt = nos.length<=3 ? nos.join(", ") : (nos[0]+", "+nos[1]+" and "+(nos.length-2)+" more");
+    var content = docHead("INVOICE", [["Covers",nosTxt],["Period",periodTxt],["Date",fmtD(new Date())]], c).concat([
+      {text:"This invoice brings together "+rows.length+" invoice"+(rows.length===1?"":"s")+" so they can be paid in one payment.",fontSize:9,color:GREY,margin:[0,0,0,6]},
       {table:{headerRows:1,widths:[66,"*",62,56,56,62],body:body},layout:grid()},
       {columns:[{text:""},{width:220,table:{widths:["*",90],body:[
         [{text:"Total",bold:true},{text:"AED "+money(tot),alignment:"right"}],
@@ -7269,7 +7500,7 @@ function autoBackupOnSave() {
       ]},layout:grid()}],margin:[0,10,0,0]},
       {text:"",margin:[0,12,0,0]},
       {table:{widths:["*",150],body:[[{text:"AMOUNT DUE",fillColor:TEAL,color:"#fff",bold:true,fontSize:13},{text:"AED "+money(bal),fillColor:TEAL,color:"#fff",bold:true,fontSize:13,alignment:"right"}]]},layout:{defaultBorder:false,paddingLeft:function(){return 10;},paddingRight:function(){return 10;},paddingTop:function(){return 9;},paddingBottom:function(){return 9;}}}
-    ]).concat(paymentDetails(nos.length?("invoice "+nos[0]+(nos.length>1?" to "+nos[nos.length-1]:"")):"your business name"));
+    ]).concat(paymentDetails(nos.length?((nos.length>1?"invoices ":"invoice ")+nosTxt):"your business name"));
     return {pageSize:"A4",pageMargins:[40,44,40,46],defaultStyle:{fontSize:10,color:DARK,lineHeight:1.15},footer:footer(),content:content};
   }
   function reminderText(c, L){
@@ -7929,8 +8160,8 @@ window.CancasOps = (function(){
         });
       };
       E('ac-out').onclick=function(){
-        if(!confirm('Sign out of the admin panel on ALL devices, including this one?')) return;
-        sb.auth.signOut({scope:'global'}).then(function(){ location.reload(); }, function(){ location.reload(); });
+        CUI.confirm('You will need to log in again on every device, including this one.',{title:'Sign out everywhere?',ok:'Sign out everywhere',danger:true}).then(function(ok){ if(!ok) return;
+        sb.auth.signOut({scope:'global'}).then(function(){ location.reload(); }, function(){ location.reload(); }); });
       };
     } else if(tab==='team'){
       if(window.CancasTasks) CancasTasks.drawTeamTab(body); else body.innerHTML='<div class="cs-note">Loading…</div>';
@@ -7944,7 +8175,7 @@ window.CancasOps = (function(){
       body.innerHTML='<div class="cs-note" style="margin-bottom:12px;">Archived clients are hidden from your lists, dashboard and alerts. Restore brings one back exactly as it was. Delete permanently removes it from the cloud, you must type the client\'s name to confirm.</div>'
         +(arch.length ? arch.map(function(c){ return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #e6e8eb;"><div><b>'+esc(nameOf(c))+'</b><div class="cs-note">'+esc(CRM.statusLabel(c.status))+(c.archivedAt?', archived '+new Date(c.archivedAt).toLocaleDateString('en-GB'):'')+'</div></div><div style="display:flex;gap:8px;"><button class="cs-btn sec" data-res="'+esc(c.id)+'">Restore</button><button class="cs-btn red" data-del="'+esc(c.id)+'">Delete permanently</button></div></div>'; }).join('') : '<div class="cs-note">No archived clients.</div>');
       Array.prototype.forEach.call(body.querySelectorAll('[data-res]'),function(b){ b.onclick=function(){ restoreClient(b.getAttribute('data-res')); drawTab(); }; });
-      Array.prototype.forEach.call(body.querySelectorAll('[data-del]'),function(b){ b.onclick=function(){ if(permanentDeleteClient(b.getAttribute('data-del'))) drawTab(); }; });
+      Array.prototype.forEach.call(body.querySelectorAll('[data-del]'),function(b){ b.onclick=function(){ Promise.resolve(permanentDeleteClient(b.getAttribute('data-del'))).then(function(ok){ if(ok) drawTab(); }); }; });
       if(window.CancasHistory) CancasHistory.drawDeleted(body);
     }
   }
@@ -8233,7 +8464,12 @@ window.CancasAdm = (function(){
   function enquiries(){ try{ return JSON.parse(localStorage.getItem('crm_enquiries')||'[]'); }catch(e){ return []; } }
   function modalOpen(){
     var ids=['crm-profile-modal','cancas-pv','cancas-ih','cancas-reports','cs-settings','cs-pay','today-modal'];
-    return ids.some(function(id){ var m=E(id); if(!m) return false; var st=getComputedStyle(m); return st.display!=='none' && st.visibility!=='hidden' && (m.classList.contains('open')||m.style.display==='flex'||m.style.display==='block'); });
+    if(ids.some(function(id){ var m=E(id); if(!m) return false; if(m.closest && m.closest('#adm-page')) return false; var st=getComputedStyle(m); return st.display!=='none' && st.visibility!=='hidden' && (m.classList.contains('open')||m.style.display==='flex'||m.style.display==='block'); })) return true;
+    // any other window on top (task, payment, history, chat, pop-ups)
+    var vis=function(el){ if(!el || (el.closest && el.closest('#adm-page'))) return false; var st=getComputedStyle(el); return st.display!=='none' && st.visibility!=='hidden' && el.offsetWidth>0; };
+    if(document.querySelector('.cui-ov') || vis(E('prof-unsaved')) || vis(E('hv-modal')) || vis(E('sync-modal'))) return true;
+    var cc=E('cc-chat'); if(cc && cc.classList.contains('open') && !(cc.closest && cc.closest('#adm-page'))) return true;
+    return Array.prototype.some.call(document.querySelectorAll('.cs-modal'), vis);
   }
 
   /* ---------- one-time build ---------- */
@@ -8253,8 +8489,8 @@ window.CancasAdm = (function(){
       +'<div class="as-h">Live</div>'
       +dot('active','#16a34a','Active','as-n-active')+dot('inprogress','#2f6fed','In progress','as-n-prog')+dot('lead','#7c5cff','Leads','as-n-leads')+dot('overdue_payment','#e5484d','Payment due','as-n-due')
       +'<div class="as-h">Money</div>'
-      +'<div class="as-i" data-money="out" title="Open who owes you"><span class="as-dot" style="background:#e5484d;border-radius:50%;"></span>Outstanding</div>'
-      +'<div class="as-i" data-money="coll" title="Open the money report"><span class="as-dot" style="background:#16a34a;border-radius:50%;"></span>Collected</div>'
+      +'<button class="as-i" data-money="out" data-go="outstanding"><span class="as-dot" style="background:#e5484d;border-radius:50%;"></span>Outstanding</button>'
+      +'<button class="as-i" data-money="coll" data-go="collected"><span class="as-dot" style="background:#16a34a;border-radius:50%;"></span>Collected</button>'
       +'<div class="as-fill"></div>'
       +item('settings','Settings','')+item('sync','Cloud sync','')+item('exit','Exit admin','')
       +'<div class="as-user"><div class="as-av">'+OWNER.initials+'</div><div><b>'+OWNER.name+'</b><span id="as-role">'+OWNER.role+'</span></div></div>';
@@ -8288,18 +8524,27 @@ window.CancasAdm = (function(){
   function tickDate(){ var d=new Date(), el=E('ah-date'); if(el) el.textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }
 
   /* ---------- navigation ---------- */
-  var TITLES={overview:'Overview',clients:'Clients',enquiries:'Enquiries',tasks:'Tasks',reports:'Reports'};
+  var TITLES={overview:'Overview',clients:'Clients',enquiries:'Enquiries',tasks:'Tasks',reports:'Reports',today:'Today',messages:'Messages',settings:'Settings',sync:'Cloud sync',outstanding:'Outstanding',collected:'Collected'};
+  var STATUS_T={active:'Active clients',inprogress:'In progress',lead:'Leads',overdue_payment:'Payment due',completed:'Completed',churned:'Churned',active_all:'Active and in progress',all:'Clients'};
+  var PAGES={today:1,messages:1,settings:1,sync:1,outstanding:1,collected:1};
   function setView(v, sideKey){
-    state.view=v;
-    document.body.classList.remove('adm-v-overview','adm-v-clients','adm-v-enquiries','adm-v-tasks','adm-v-reports');
-    document.body.classList.add('adm-v-'+v);
+    var prev=state.view, prevKey=state.key;
+    state.view=v; state.key=sideKey||v;
+    if(prev!==v && PAGES[prev] && window.CancasPages) CancasPages.leave(prev);
+    document.body.classList.remove('adm-v-overview','adm-v-clients','adm-v-enquiries','adm-v-tasks','adm-v-reports','adm-pg','adm-status');
+    document.body.classList.add(PAGES[v]?'adm-pg':'adm-v-'+v);
+    var st=String(sideKey||'').indexOf('status:')===0 ? sideKey.slice(7) : '';
+    if(st && v==='clients') document.body.classList.add('adm-status');
+    var title = st ? (STATUS_T[st]||'Clients') : (TITLES[v]||v);
     var t=E('ah-title'), c=E('ah-crumb'), seg=E('ah-seg');
-    if(t) t.textContent=TITLES[v]||v; if(c) c.textContent='Cancas / '+(TITLES[v]||v);
+    if(t) t.textContent=title; if(c) c.textContent='Cancas / '+(st?'Clients / ':'')+title;
     if(seg) seg.style.display = v==='overview' ? '' : 'none';
     var key=sideKey||v;
     Array.prototype.forEach.call(document.querySelectorAll('#adm-side .as-i[data-go]'),function(b){ b.classList.toggle('on', b.getAttribute('data-go')===key); });
-    var m=E('adm-main'); if(m) m.scrollTop=0;
+    var m=E('adm-main'); if(m && (prev!==v || prevKey!==state.key)) m.scrollTop=0;
+    try{ var sb=E('adm-side'), on=sb&&sb.querySelector('.as-i.on'); if(on && getComputedStyle(sb).flexDirection==='row'){ sb.scrollTo({left:Math.max(0,on.offsetLeft-sb.clientWidth/2+on.offsetWidth/2),behavior:'smooth'}); } }catch(e){}
     if(v==='overview') render();
+    if(PAGES[v] && window.CancasPages) CancasPages.show(v);
   }
   var _orig={};
   function go(k){
@@ -8307,10 +8552,8 @@ window.CancasAdm = (function(){
     if(k==='clients'){ _orig.showClientsView ? _orig.showClientsView(E('tab-clients')) : showClientsView(E('tab-clients')); setView('clients'); return; }
     if(k==='enquiries'){ (_orig.showEnquiriesView||showEnquiriesView)(); setView('enquiries'); return; }
     if(k==='tasks'){ setView('tasks'); if(window.CancasTasks) CancasTasks.renderBoard(); return; }
-    if(k==='today'){ openTodayView(); return; }
     if(k==='reports'){ if(window.CancasReports2){ setView('reports'); CancasReports2.render(); } else if(window.CancasReports) CancasReports.open(); return; }
-    if(k==='settings'){ CancasOps.openSettings(); return; }
-    if(k==='sync'){ openSyncSetup(); return; }
+    if(PAGES[k]){ setView(k); return; }
     if(k==='exit'){ closeAdmin(); return; }
     if(k.indexOf('status:')===0){ var tab=k.slice(7); (_orig.kpiClick||kpiClick)(tab); setView('clients', k); return; }
   }
@@ -8347,6 +8590,7 @@ window.CancasAdm = (function(){
     // move the payments / coming-up panel into the overview
     var ops=E('ops-panel'), st=E('ops-settle'), cl=E('ov-colL'), cr=E('ov-colR');
     if(ops && st && cl && st.parentNode!==cl){ var rightCol=ops.lastElementChild; cl.appendChild(st); if(rightCol && cr){ rightCol.style.gap='16px'; Array.prototype.slice.call(rightCol.children).forEach(function(k){ cr.appendChild(k); }); } ops.style.display='none'; }
+    if(PAGES[state.view] && window.CancasPages) CancasPages.refresh(state.view);
     if(!window.CancasLedger){ renderNeeds(cs, {}); renderClients(cs, {}); renderRevenue(); return; }
     CancasLedger.allInvoices().then(function(rows){
       var L={}, out=0, dueN=0;
@@ -8395,7 +8639,7 @@ window.CancasAdm = (function(){
     host.innerHTML=''
       +'<div class="ov-h"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;"><div class="ov-t">Collected '+rangeTxt+'</div>'
       +'<div class="ov-legend"><span><i style="background:#111214"></i>Collected</span><span><i style="border:1.5px solid #9aa0a6;width:5px;height:5px"></i>Billed / expected</span><span id="ov-unit"></span></div></div>'
-      +'<button class="ov-ghost" onclick="CancasAdm.go(\'reports\')">Open reports <span>→</span></button></div>'
+      +'<button class="ov-ghost" onclick="CancasAdm.go(\'collected\')">See all payments <span>→</span></button></div>'
       +'<div class="ov-rev"><div>'
       +'<div class="ov-big" data-show-money="1"><small>AED</small>'+money(collected)+'</div>'
       +'<div class="ov-vs">'+(prev<=0 && collected<=0 ? 'nothing collected '+prevTxt+' either' : ('<b style="color:'+(diff>=0?'#15803d':'#c42b30')+'">'+(diff>=0?'+':'−')+' AED '+money(Math.abs(diff))+'</b> vs '+prevTxt+' (AED '+money(prev)+')'))+'</div>'
@@ -8575,7 +8819,7 @@ window.CancasAdm = (function(){
     sync();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  return { go:go, render:render, setView:setView };
+  return { go:go, render:render, setView:setView, state:state, pages:PAGES };
 })();
 </script>
 
@@ -8820,8 +9064,8 @@ window.CancasTasks = (function(){
       });
     };
     if(t) E('te-del').onclick=function(){
-      if(!confirm('Delete task '+ref(t)+' "'+t.title+'"? Its comments and files list go too.')) return;
-      Promise.resolve(sb().from('tasks').delete().eq('id',t.id)).then(function(res){ if(res.error){ alert(res.error.message); return; } close('tk-edit'); close('tk-view'); S.open=null; toast('Task deleted'); reload(); });
+      CUI.confirm('Its comments and files list go too.',{title:'Delete task '+ref(t)+' "'+t.title+'"?',ok:'Delete task',danger:true}).then(function(ok){ if(!ok) return;
+      Promise.resolve(sb().from('tasks').delete().eq('id',t.id)).then(function(res){ if(res.error){ alert(res.error.message); return; } close('tk-edit'); close('tk-view'); S.open=null; toast('Task deleted'); reload(); }); });
     };
   }
   function offerPing(t){
@@ -8883,7 +9127,7 @@ window.CancasTasks = (function(){
     E('tv-send').onclick=function(){ var v=E('tv-comment').value.trim(); if(!v) return; this.disabled=true; rpc('task_comment',{p_task:t.id,p_body:v}).then(function(){ E('tv-comment').value=''; loadThread(t.id); E('tv-send').disabled=false; }); };
     if(E('tv-approve')) E('tv-approve').onclick=function(){ decide(t, true, (E('tv-reason').value||'').trim()); };
     if(E('tv-decline')) E('tv-decline').onclick=function(){ var r=(E('tv-reason').value||'').trim(); if(!r){ E('tv-reason').focus(); E('tv-reason').style.borderColor='#e5484d'; return; } decide(t, false, r); };
-    if(E('tv-reopen')) E('tv-reopen').onclick=function(){ var r=prompt('Reopen this task, note for the team member (optional):',''); if(r===null) return; rpc('task_reopen',{p_task:t.id,p_note:r}).then(reload); };
+    if(E('tv-reopen')) E('tv-reopen').onclick=function(){ CUI.prompt('Add a note for the team member if you like.','',{title:'Reopen this task?',ok:'Reopen task',placeholder:'Note (optional)'}).then(function(r){ if(r===null) return; rpc('task_reopen',{p_task:t.id,p_note:r}).then(reload); }); };
     if(E('tv-start')) E('tv-start').onclick=function(){ rpc('task_start',{p_task:t.id}).then(reload); };
     if(E('tv-submit')) E('tv-submit').onclick=function(){ submitTask(t, (E('tv-note').value||'').trim()); };
     if(E('tv-upload')) E('tv-upload').onchange=function(){ upload(t, this.files); };
@@ -8910,7 +9154,10 @@ window.CancasTasks = (function(){
   }
   function submitTask(t, note){
     var c=t.checklist||[], left=c.filter(function(i){ return !i.done; }).length;
-    if(left && !confirm(left+' checklist step'+(left===1?' is':'s are')+' not ticked. Submit anyway?')) return;
+    if(left){ CUI.confirm('You can still send it for approval.',{title:left+' checklist step'+(left===1?' is':'s are')+' not ticked',ok:'Submit anyway',cancel:'Go back'}).then(function(ok){ if(ok) _submitTask(t, note); }); return; }
+    _submitTask(t, note);
+  }
+  function _submitTask(t, note){
     rpc('task_submit',{p_task:t.id,p_note:note}).then(function(r){
       if(r===null) return;
       toast('Sent to Clinton for approval');
@@ -8979,7 +9226,7 @@ window.CancasTasks = (function(){
       var m=member(t.assignee);
       return {code:ref(t), type:'task', title:'Approve: '+t.title, sub:(m?m.name:'Your team')+' sent this for approval'+(t.client_name?' ('+t.client_name+')':''), age:ago(t.submitted_at),
         p:{label:'Review', kbd:'↵', fn:function(){ openTask(t.id); }},
-        x:[{label:'Approve', fn:function(){ if(confirm('Approve '+ref(t)+' "'+t.title+'" without opening it?')) decide(t,true,''); }}]};
+        x:[{label:'Approve', fn:function(){ CUI.confirm('',{title:'Approve '+ref(t)+' "'+t.title+'" without opening it?',ok:'Approve'}).then(function(ok){ if(ok) decide(t,true,''); }); }}]};
     });
   }
   function hookBell(){
@@ -9044,8 +9291,9 @@ window.CancasTasks = (function(){
     }; });
     Array.prototype.forEach.call(body.querySelectorAll('[data-resend]'),function(b){ b.onclick=function(){ invite({action:'resend',email:b.getAttribute('data-resend')}, E('tm-msg')); }; });
     Array.prototype.forEach.call(body.querySelectorAll('[data-off]'),function(b){ b.onclick=function(){
-      var m=member(b.getAttribute('data-off')); if(!m || !confirm('Remove '+m.name+'? Their login stops working straight away. Their tasks stay (you can reassign them).')) return;
-      Promise.resolve(sb().from('team_members').update({active:false}).eq('id',m.id)).then(function(r){ if(r.error) alert(r.error.message); loadAdmin().then(function(){ drawTeamTab(body); }); }); }; });
+      var m=member(b.getAttribute('data-off')); if(!m) return;
+      CUI.confirm('Their login stops working straight away. Their tasks stay, and you can reassign them.',{title:'Remove '+m.name+'?',ok:'Remove',danger:true}).then(function(ok){ if(!ok) return;
+      Promise.resolve(sb().from('team_members').update({active:false}).eq('id',m.id)).then(function(r){ if(r.error) alert(r.error.message); loadAdmin().then(function(){ drawTeamTab(body); }); }); }); }; });
     Array.prototype.forEach.call(body.querySelectorAll('[data-on]'),function(b){ b.onclick=function(){
       Promise.resolve(sb().from('team_members').update({active:true}).eq('id',b.getAttribute('data-on'))).then(function(r){ if(r.error) alert(r.error.message); loadAdmin().then(function(){ drawTeamTab(body); }); }); }; });
   }
@@ -9075,7 +9323,7 @@ window.CancasTasks = (function(){
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><a class="cs-btn" style="text-decoration:none;" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text)+'">Send on WhatsApp</a>'
       +'<a class="cs-btn sec" style="text-decoration:none;" href="mailto:'+esc(payload.email)+'?subject='+encodeURIComponent(isReset?'Your Cancas Studio password link':'Your invite to Cancas Studio')+'&body='+encodeURIComponent(text)+'">Send email</a>'
       +'<button class="cs-btn sec" id="tm-copy">Copy link</button></div></div>';
-    E('tm-copy').onclick=function(){ var t=this; try{ navigator.clipboard.writeText(link).then(function(){ t.textContent='Copied'; }, function(){ prompt('Copy this link:', link); }); }catch(e){ prompt('Copy this link:', link); } };
+    E('tm-copy').onclick=function(){ var t=this; try{ navigator.clipboard.writeText(link).then(function(){ t.textContent='Copied'; }, function(){ CUI.copy(link,'Copy this link'); }); }catch(e){ CUI.copy(link,'Copy this link'); } };
   }
 
 
@@ -9120,8 +9368,9 @@ window.CancasTasks = (function(){
       Array.prototype.forEach.call(b.querySelectorAll('[data-rp-pause]'),function(x){ x.onclick=function(){ var r=REP.filter(function(y){ return y.id===x.getAttribute('data-rp-pause'); })[0]; if(!r) return;
         var row={active:!r.active}; if(!r.active) row.next_run=(r.next_run<ymdL(new Date())?firstRun(r.every,r.run_day):r.next_run);
         Promise.resolve(sb().from('task_templates').update(row).eq('id',r.id)).then(function(res){ if(res.error) alert(res.error.message); drawRepeats(); }); }; });
-      Array.prototype.forEach.call(b.querySelectorAll('[data-rp-del]'),function(x){ x.onclick=function(){ var r=REP.filter(function(y){ return y.id===x.getAttribute('data-rp-del'); })[0]; if(!r || !confirm('Delete the repeat job "'+r.title+'"? Tasks it already created stay.')) return;
-        Promise.resolve(sb().from('task_templates').delete().eq('id',r.id)).then(function(res){ if(res.error) alert(res.error.message); drawRepeats(); }); }; });
+      Array.prototype.forEach.call(b.querySelectorAll('[data-rp-del]'),function(x){ x.onclick=function(){ var r=REP.filter(function(y){ return y.id===x.getAttribute('data-rp-del'); })[0]; if(!r) return;
+        CUI.confirm('Tasks it already created stay.',{title:'Delete the repeat job "'+r.title+'"?',ok:'Delete',danger:true}).then(function(ok){ if(!ok) return;
+        Promise.resolve(sb().from('task_templates').delete().eq('id',r.id)).then(function(res){ if(res.error) alert(res.error.message); drawRepeats(); }); }); }; });
     });
   }
   function editRepeat(r){
@@ -9519,8 +9768,8 @@ window.CancasBriefing = (function(){
       +'</div>'+(lines.length?'<div class="bf-list">'+lines.slice(0,7).map(function(l){ return '<div>'+l+'</div>'; }).join('')+'</div>':'<div class="bf-list"><div>All clear, nothing urgent today.</div></div>')+'</div>';
     var go=function(id,fn){ var el=E(id); if(el) el.onclick=fn; };
     go('bf-g1',function(){ CancasAdm.go('tasks'); }); go('bf-g2',function(){ CancasAdm.go('tasks'); });
-    go('bf-g3',function(){ var s=E('ops-settle'); if(s) s.scrollIntoView({behavior:'smooth',block:'center'}); });
-    go('bf-g4',function(){ openTodayView(); }); go('bf-g5',function(){ CancasAdm.go('enquiries'); }); go('bf-g6',function(){ CancasAdm.go('reports'); });
+    go('bf-g3',function(){ CancasAdm.go('outstanding'); });
+    go('bf-g4',function(){ openTodayView(); }); go('bf-g5',function(){ CancasAdm.go('enquiries'); }); go('bf-g6',function(){ CancasAdm.go('collected'); });
     go('bf-setgoal',function(){ CancasOps.openSettings('targets'); });
     go('bf-hide',function(){ try{ localStorage.setItem('cc_brief_hide', ymd(new Date())); }catch(e){} render(); });
     go('bf-mail',function(){ var b=this; b.textContent='Sending…'; email(true).then(function(ok){ b.textContent= ok?'Sent':'Couldn\'t send'; }); });
@@ -9989,11 +10238,7 @@ window.CancasReports2 = (function(){
   new MutationObserver(function(){ clearTimeout(t); t=setTimeout(function(){ if(document.body.classList.contains('adm')){ addButton(); mark(); apply(); } }, 80); })
     .observe(document.body, {childList:true, subtree:true, characterData:true});
   // sidebar money links: open the place where the amounts are
-  document.addEventListener('click', function(e){
-    var m=e.target.closest && e.target.closest('#adm-side [data-money]'); if(!m) return;
-    if(m.getAttribute('data-money')==='coll'){ CancasAdm.go('reports'); return; }
-    CancasAdm.go('overview'); setTimeout(function(){ var p=document.getElementById('ops-settle'); if(p) p.scrollIntoView({behavior:'smooth',block:'center'}); }, 150);
-  });
+  // (sidebar money items now open their own Outstanding and Collected pages)
 })();
 
 /* ---------- wiring into the admin ---------- */
@@ -10102,7 +10347,9 @@ window.CancasHistory = (function(){
   function restore(id, v){
     if(!v) return;
     var dirty=false; try{ dirty = E('crm-profile-modal').classList.contains('open') && PROF_SNAP!==null && profFormState()!==PROF_SNAP; }catch(e){}
-    if(!confirm('Restore the version saved on '+when(v.saved_at||v.replaced_at)+'?\n\nThe current version is kept in the history, so you can switch back at any time.'+(dirty?'\n\nYou have unsaved changes in the open profile. They will be replaced by this version.':''))) return;
+    CUI.confirm('The current version is kept in the history, so you can switch back at any time.'+(dirty?'\n\nYou have unsaved changes in the open profile. They will be replaced by this version.':''),{title:'Restore the version saved on '+when(v.saved_at||v.replaced_at)+'?',ok:'Restore'}).then(function(ok){ if(ok) _restoreApply(id, v); });
+  }
+  function _restoreApply(id, v){
     CRM.load();
     var cur=CRM.get(id), nd=JSON.parse(JSON.stringify(v.data||{}));
     nd.id=cur?cur.id:(v.data.id||id); delete nd._v; if(cur && cur._v) nd._v=cur._v;
@@ -10144,6 +10391,7 @@ body.staff #prof-hist-btn, body.staff #prof-del-btn, body.staff #adm-overview, b
 body.staff.s-no-clients #adm-side [data-go="clients"], body.staff.s-no-clients #adm-side [data-go="today"], body.staff.s-no-clients #adm-side [data-go^="status:"], body.staff.s-no-clients #adm-side .as-h-live{display:none !important;}
 body.staff.s-no-money #adm-side [data-money], body.staff.s-no-money #adm-side .as-h-money, body.staff.s-no-money [onclick^="CancasPanel."], body.staff.s-no-money .crm-prof-tab[onclick*="billing"], body.staff.s-no-money #pp-billing, body.staff.s-no-money .s-money{display:none !important;}
 body.staff.s-ro-money [onclick="CancasPanel.agreement()"], body.staff.s-ro-money [onclick="CancasPanel.signlink()"], body.staff.s-ro-money [onclick="CancasPanel.depositReminder()"], body.staff.s-ro-money [onclick="CancasPanel.balanceReminder()"], body.staff.s-ro-money [onclick="addPayment()"], body.staff.s-ro-money [onclick^="deletePayment"]{display:none !important;}
+body.staff.s-ro-money #adm-page [data-pay], body.staff.s-ro-money #adm-page [data-newpay]{display:none !important;}
 body.staff.s-no-cedit [onclick*="openNewClient"], body.staff.s-no-cedit .ah-pill-new, body.staff.s-no-cedit [onclick^="convertEnquiryToLead"]{display:none !important;}
 body.staff.s-no-enq #adm-side [data-go="enquiries"]{display:none !important;}
 body.staff.s-ro-enq #enq-archive-btn, body.staff.s-ro-enq [onclick^="markEnquiryRead"], body.staff.s-ro-enq [onclick^="restoreEnquiry"], body.staff.s-ro-enq [onclick^="markEnquiryReplied"]{display:none !important;}
@@ -10407,7 +10655,7 @@ window.CancasChat = (function(){
     Array.prototype.forEach.call(box.querySelectorAll('[data-file]'),function(a){ a.onclick=function(){ signed(a.getAttribute('data-file')).then(function(u){ if(u) window.open(u,'_blank'); else alert('Could not open this file.'); }); }; });
     Array.prototype.forEach.call(box.querySelectorAll('[data-task-open]'),function(a){ a.onclick=function(){ var tid=a.getAttribute('data-task-open'), T=window.CancasTasks&&CancasTasks.state;
       if(tid && T && (T.tasks||[]).some(function(t){ return t.id===tid; })){ close(); CancasTasks.openTask(tid); } else alert('This task isn\'t in your task list (it may be someone else\'s, or deleted).'); }; });
-    Array.prototype.forEach.call(box.querySelectorAll('[data-del]'),function(b){ b.onclick=function(){ if(!confirm('Delete this message for everyone?')) return; rpc('chat_delete_message',{p_id:Number(b.getAttribute('data-del'))}).then(function(){ var m=(S.msgs[id]||[]).filter(function(x){ return x.id===Number(b.getAttribute('data-del')); })[0]; if(m){ m.deleted_at=new Date().toISOString(); m.body=null; m.file_path=null; m.task_id=null; m.task_title=null; } drawMsgs(id); }).catch(function(e){ alert(e.message); }); }; });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-del]'),function(b){ b.onclick=function(){ CUI.confirm('',{title:'Delete this message for everyone?',ok:'Delete',danger:true}).then(function(ok){ if(!ok) return; rpc('chat_delete_message',{p_id:Number(b.getAttribute('data-del'))}).then(function(){ var m=(S.msgs[id]||[]).filter(function(x){ return x.id===Number(b.getAttribute('data-del')); })[0]; if(m){ m.deleted_at=new Date().toISOString(); m.body=null; m.file_path=null; m.task_id=null; m.task_title=null; } drawMsgs(id); }).catch(function(e){ alert(e.message); }); }); }; });
     if(scroll || near) box.scrollTop=box.scrollHeight;
   }
   function signed(path){
@@ -10526,6 +10774,299 @@ window.CancasChat = (function(){
   // start once someone is signed in (owner, department login or team page)
   var t=setInterval(function(){ var a=document.getElementById('admin-panel'), p=document.getElementById('team-panel');
     if((a && a.classList.contains('open')) || (p && p.classList.contains('open'))){ clearInterval(t); CancasChat.start(); } }, 1000);
+})();
+</script>
+
+<style id="adm-pages-css">
+/* ---- the admin page never lets the public site scroll behind it ---- */
+@media screen{
+  html.adm-lock, html.adm-lock body{overflow:hidden !important;height:100% !important;overscroll-behavior:none;}
+  html.adm-lock body > *:not(#admin-panel):not(.cui-ov):not(.cs-modal):not([id^="cancas-"]):not([id$="-modal"]) *{animation-play-state:paused !important;}
+  html.adm-lock #chat-trigger, html.adm-lock .chat-trigger, html.adm-lock #chat-box, html.adm-lock #cookie-banner, html.adm-lock .cookie-banner{visibility:hidden !important;}
+}
+body.adm #adm-main, body.adm #adm-side, body.adm #admin-panel{overscroll-behavior:contain;}
+body.adm #adm-side{scrollbar-width:none;-ms-overflow-style:none;gap:2px;}
+body.adm #adm-side::-webkit-scrollbar{display:none;width:0;height:0;}
+body.adm #adm-side .as-i{padding:7px 10px;}
+body.adm #adm-side .as-h{margin:10px 10px 3px;}
+body.adm #as-chat svg{margin-right:0 !important;width:16px;height:16px;stroke-width:1.8;opacity:.8;}
+
+/* ---- one page area for Today, Messages, Settings, Cloud sync, Outstanding, Collected ---- */
+#adm-page{display:none;}
+body.adm.adm-pg #adm-page{display:block;}
+body.adm.adm-pg .admin-body > *:not(#adm-page){display:none !important;}
+body.adm.adm-pg .crm-nav{display:none !important;}
+
+/* ---- Clients page: no links to other pages inside it ---- */
+body.adm #tab-enquiries, body.adm #tab-reports{display:none !important;}
+body.adm .crm-toolbar button[onclick="openTodayView()"], body.adm .crm-toolbar button[onclick="openNewClient()"]{display:none !important;}
+body.adm.adm-v-enquiries .crm-nav{display:none !important;}
+body.adm.adm-status .crm-nav{display:none !important;}
+
+/* ---- page building blocks ---- */
+.pg{font-family:var(--font);color:var(--ink);max-width:1180px;}
+.pg-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 16px;}
+.pg-k{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--shadow);}
+.pg-k span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;}
+.pg-k b{font-size:24px;font-weight:500;letter-spacing:-.5px;}
+.pg-k b small{font-size:12px;color:var(--muted);font-weight:400;margin-right:4px;}
+.pg-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow);padding:6px 18px;margin-bottom:16px;}
+.pg-card h3{font-size:15px;font-weight:600;margin:14px 0 6px;}
+.pg-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap;}
+.pg-row:first-of-type{border-top:none;}
+.pg-who{flex:1 1 220px;min-width:0;cursor:pointer;}
+.pg-who b{display:block;font-size:14.5px;font-weight:600;}
+.pg-who b:hover{text-decoration:underline;}
+.pg-who small{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px;}
+.pg-amt{font-size:20px;font-weight:500;white-space:nowrap;}
+.pg-amt.red{color:#c42b30;}
+.pg-amt.green{color:#15803d;}
+.pg-act{display:flex;gap:6px;flex-wrap:wrap;}
+.pg-btn{font:inherit;font-size:12.5px;font-weight:500;border-radius:999px;padding:8px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;}
+.pg-btn:hover{background:var(--soft);}
+.pg-btn.dark{background:var(--ink);color:#fff;border-color:var(--ink);}
+.pg-btn.dark:hover{background:#2a2c30;}
+.pg-empty{padding:28px 0;text-align:center;color:var(--muted);font-size:13.5px;}
+.pg-seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;margin:0 0 14px;flex-wrap:wrap;}
+.pg-seg button{font:inherit;font-size:12.5px;border:none;background:none;border-radius:999px;padding:7px 13px;color:var(--muted);cursor:pointer;}
+.pg-seg button.on{background:var(--ink);color:#fff;}
+.pg-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.pg-tbl th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#9aa0a6;font-weight:400;padding:12px 8px 8px;border-bottom:1px solid var(--line);}
+.pg-tbl td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+.pg-tbl tr:last-child td{border-bottom:none;}
+.pg-tbl tr[data-c]{cursor:pointer;}
+.pg-tbl tr[data-c]:hover td{background:var(--soft);}
+.pg-tbl .r{text-align:right;white-space:nowrap;}
+.pg-chip{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;background:var(--soft);color:#3a3f45;border:1px solid var(--line);}
+.pg-note{font-size:13px;color:var(--muted);line-height:1.6;}
+.pg-ok{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;}
+.pg-ok i{width:10px;height:10px;border-radius:50%;background:#16a34a;display:inline-block;}
+.pg-ok.warn i{background:#e5484d;}
+.pg-list{margin:8px 0 0;padding-left:18px;font-size:13px;color:#3a3f45;line-height:1.8;}
+/* pages hosted from other modules */
+#adm-page > .cs-modal{position:static !important;display:block !important;inset:auto !important;z-index:auto !important;background:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;overflow:visible !important;}
+#adm-page > .cs-modal .cs-shell{max-width:1180px;margin:0;box-shadow:var(--shadow);}
+#adm-page > .cs-modal .cs-top{display:none;}
+#adm-page > #cc-chat{position:relative !important;inset:auto !important;z-index:auto !important;background:none !important;display:flex !important;}
+#adm-page > #cc-chat .cc-shell{width:100%;max-width:none;border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow);}
+#adm-page > #cc-chat #cc-close{display:none !important;}
+#adm-page #today-body{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow);padding:18px 22px !important;overflow:visible !important;max-width:900px;}
+@media(max-width:900px){ .pg-amt{font-size:17px;} .pg-tbl .hide-m{display:none;} .pg-sum{grid-template-columns:repeat(2,minmax(0,1fr));} .pg-k b{font-size:19px;} }
+</style>
+<script>
+/* ============ ADMIN PAGES (Dec 2026) ============
+   Every sidebar button has its own page. Things that used to open as pop-ups over
+   another page (Today, Messages, Settings, Cloud sync) now open as pages, and the
+   two money buttons have their own Outstanding and Collected pages. */
+window.CancasPages = (function(){
+  var E=function(id){ return document.getElementById(id); };
+  var esc=function(v){ return (typeof escHTML==='function')?escHTML(v):String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  function money(n){ n=Number(n||0); return n.toLocaleString('en-US',{minimumFractionDigits:Math.abs(n%1)>0.004?2:0,maximumFractionDigits:2}); }
+  function num(v){ return Number(String(v==null?'':v).replace(/[^0-9.\-]/g,''))||0; }
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmtD(d){ return (d&&!isNaN(d))?(String(d.getDate()).padStart(2,'0')+' '+MON[d.getMonth()]+' '+d.getFullYear()):''; }
+  function nameOf(c){ return c.biz||c.name||'Client'; }
+  function all(){ try{ CRM.load(); }catch(e){} return CRM.clients||[]; }
+  function live(){ return all().filter(function(c){ return !c.archived; }); }
+  function inAdmin(){ var p=E('admin-panel'); return !!(p && p.classList.contains('open') && document.body.classList.contains('adm')); }
+  var S={coll:'month'};
+
+  function host(){
+    var h=E('adm-page'); if(h) return h;
+    var body=document.querySelector('#admin-panel .admin-body'); if(!body) return null;
+    h=document.createElement('div'); h.id='adm-page'; body.insertBefore(h, body.firstChild); return h;
+  }
+  // moved-in elements go back where they came from when you leave the page
+  var parked={};
+  function borrow(el, key){ if(!el) return; if(!parked[key]) parked[key]={el:el, parent:el.parentNode, next:el.nextSibling}; host().appendChild(el); }
+  function giveBack(key){ var p=parked[key]; if(!p) return; delete parked[key]; try{ if(p.parent) p.parent.insertBefore(p.el, p.next && p.next.parentNode===p.parent ? p.next : null); }catch(e){ document.body.appendChild(p.el); } }
+
+  function show(v){
+    var h=host(); if(!h) return;
+    Array.prototype.slice.call(h.children).forEach(function(ch){ if(!ch.hasAttribute('data-borrowed')) ch.remove(); });
+    if(v==='today') return showToday(h);
+    if(v==='settings') return showSettings(h);
+    if(v==='messages') return showMessages(h);
+    var box=document.createElement('div'); box.className='pg'; box.id='pg-'+v; h.appendChild(box);
+    if(v==='outstanding') drawOutstanding(box);
+    else if(v==='collected') drawCollected(box);
+    else if(v==='sync') drawSync(box);
+  }
+  function leave(v){
+    if(v==='today'){ giveBack('today'); }
+    if(v==='settings'){ var m=E('cs-settings'); if(m){ m.removeAttribute('data-borrowed'); m.style.display='none'; } giveBack('settings'); }
+    if(v==='messages'){ var c=E('cc-chat'); if(c){ c.removeAttribute('data-borrowed'); c.style.height=''; } try{ CancasChat.close(); }catch(e){} giveBack('messages'); }
+    var h=E('adm-page'); if(h) Array.prototype.slice.call(h.children).forEach(function(ch){ if(!ch.hasAttribute('data-borrowed')) ch.remove(); });
+  }
+  var _rt=null;
+  function refresh(v){
+    if(v!=='outstanding' && v!=='collected' && v!=='sync' && v!=='today') return;
+    clearTimeout(_rt); _rt=setTimeout(function(){
+      if(!window.CancasAdm || CancasAdm.state.view!==v) return;
+      if(v==='today'){ try{ renderTodayView(); }catch(e){} return; }
+      var box=E('pg-'+v); if(!box) return;
+      var y=(E('adm-main')||{}).scrollTop;
+      if(v==='outstanding') drawOutstanding(box); else if(v==='collected') drawCollected(box); else drawSync(box);
+      var m=E('adm-main'); if(m && y!=null) m.scrollTop=y;
+    }, 250);
+  }
+
+  /* ---------- Today ---------- */
+  function showToday(h){
+    try{ ensureTodayModal(); refreshAttention(); }catch(e){}
+    var b=E('today-body'); if(!b) return;
+    b.setAttribute('data-borrowed','1'); borrow(b,'today');
+    try{ renderTodayView(); }catch(e){}
+  }
+  /* ---------- Settings ---------- */
+  function showSettings(h){
+    if(!window.CancasOps) return;
+    _origSettings.apply(CancasOps, _settingsArgs||[]); _settingsArgs=null;
+    var m=E('cs-settings'); if(!m) return;
+    m.setAttribute('data-borrowed','1'); borrow(m,'settings');
+  }
+  /* ---------- Messages ---------- */
+  function showMessages(h){
+    if(!window.CancasChat) return;
+    _origChatOpen.apply(CancasChat, _chatArgs||[]); _chatArgs=null;
+    var c=E('cc-chat'); if(!c) return;
+    c.setAttribute('data-borrowed','1'); borrow(c,'messages'); sizeChat();
+  }
+  function sizeChat(){
+    var c=E('cc-chat'); if(!c || c.parentNode!==E('adm-page')) return;
+    var top=c.getBoundingClientRect().top, mobile=window.innerWidth<=900;
+    c.style.height = mobile ? '78vh' : Math.max(420, window.innerHeight-Math.max(top,0)-28)+'px';
+  }
+  window.addEventListener('resize', sizeChat);
+
+  /* ---------- Outstanding ---------- */
+  function drawOutstanding(box){
+    if(!box.innerHTML) box.innerHTML='<div class="pg-empty">Loading…</div>';
+    if(!window.CancasLedger){ box.innerHTML='<div class="pg-empty">Money details are not available for this login.</div>'; return; }
+    CancasLedger.allInvoices().then(function(rows){
+      var owe=[], soon=[], due=0, later=0;
+      live().forEach(function(c){ var L=CancasLedger.buildLedger(c, rows);
+        if(L.dueNow>0.004){ owe.push({c:c,L:L}); due+=L.dueNow; }
+        var up=L.upcomingLines.reduce(function(s,ch){ return s+ch.due; },0); if(up>0.004){ soon.push({c:c,L:L,up:up}); later+=up; } });
+      owe.sort(function(a,b){ return b.L.dueNow-a.L.dueNow; });
+      var oldest=null; owe.forEach(function(o){ o.L.dueNowLines.forEach(function(ch){ if(!oldest||ch.date<oldest) oldest=ch.date; }); });
+      var html='<div class="pg-sum">'
+        +'<div class="pg-k"><span>Due now</span><b style="color:'+(due>0?'#c42b30':'inherit')+'"><small>AED</small>'+money(due)+'</b></div>'
+        +'<div class="pg-k"><span>Clients who owe</span><b>'+owe.length+'</b></div>'
+        +'<div class="pg-k"><span>Oldest unpaid</span><b style="font-size:18px;">'+(oldest?fmtD(oldest):'None')+'</b></div>'
+        +'<div class="pg-k"><span>Coming up, not due yet</span><b><small>AED</small>'+money(later)+'</b></div></div>';
+      html+='<div class="pg-card"><h3>Who owes you now</h3>';
+      if(!owe.length) html+='<div class="pg-empty">Nobody owes you anything right now.</div>';
+      owe.forEach(function(o){
+        var lines=o.L.dueNowLines.map(function(ch){ return esc(ch.short)+(ch.ref?' ('+esc(ch.ref)+')':'')+', AED '+money(ch.due); }).join('<br>');
+        html+='<div class="pg-row"><div class="pg-who" data-open="'+esc(o.c.id)+'"><b>'+esc(nameOf(o.c))+'</b><small>'+lines+'</small></div>'
+          +'<div class="pg-amt red">AED '+money(o.L.dueNow)+'</div>'
+          +'<div class="pg-act"><button class="pg-btn dark" data-pay="'+esc(o.c.id)+'">Record payment</button><button class="pg-btn" data-st="'+esc(o.c.id)+'">Statement</button><button class="pg-btn" data-rem="'+esc(o.c.id)+'">Remind</button></div></div>';
+      });
+      html+='</div>';
+      if(soon.length){
+        html+='<div class="pg-card"><h3>Coming up, not due yet</h3>';
+        soon.forEach(function(o){ var lines=o.L.upcomingLines.map(function(ch){ return esc(ch.short)+', AED '+money(ch.due); }).join('<br>');
+          html+='<div class="pg-row"><div class="pg-who" data-open="'+esc(o.c.id)+'"><b>'+esc(nameOf(o.c))+'</b><small>'+lines+'</small></div><div class="pg-amt">AED '+money(o.up)+'</div></div>'; });
+        html+='</div>';
+      }
+      box.innerHTML=html;
+      var byId={}; owe.forEach(function(o){ byId[o.c.id]=o; });
+      wire(box, {pay:function(id){ CancasOps.recordPayment(id); }, st:function(id){ CancasPanel.statement(id); }, rem:function(id){ var o=byId[id]; if(o) CancasLedger.sendReminder(o.c, o.L); }});
+    }).catch(function(e){ box.innerHTML='<div class="pg-empty">Could not load invoices: '+esc((e&&e.message)||'offline')+'. Check your connection and open this page again.</div>'; });
+  }
+
+  /* ---------- Collected ---------- */
+  function range(k){
+    var n=new Date(), y=n.getFullYear(), m=n.getMonth();
+    if(k==='month') return [new Date(y,m,1), new Date(y,m+1,1), 'this month'];
+    if(k==='last') return [new Date(y,m-1,1), new Date(y,m,1), 'last month'];
+    if(k==='3m') return [new Date(y,m-2,1), new Date(y,m+1,1), 'the last 3 months'];
+    if(k==='12m') return [new Date(y,m-11,1), new Date(y,m+1,1), 'the last 12 months'];
+    if(k==='year') return [new Date(y,0,1), new Date(y+1,0,1), 'this year'];
+    return [new Date(2000,0,1), new Date(2999,0,1), 'all time'];
+  }
+  function drawCollected(box){
+    var r=range(S.coll), pays=[];
+    all().forEach(function(c){ (c.payments||[]).forEach(function(p){ var d=new Date(p.date); if(isNaN(d)) return; if(d>=r[0] && d<r[1]) pays.push({c:c,p:p,d:d,a:num(p.amount)}); }); });
+    pays.sort(function(a,b){ return b.d-a.d; });
+    var tot=pays.reduce(function(s,x){ return s+x.a; },0), who={}, meth={};
+    pays.forEach(function(x){ who[x.c.id]=(who[x.c.id]||0)+x.a; var mt=x.p.method||'Not set'; meth[mt]=(meth[mt]||0)+x.a; });
+    var top=Object.keys(who).sort(function(a,b){ return who[b]-who[a]; })[0], topC=top?all().filter(function(c){ return String(c.id)===String(top); })[0]:null;
+    var segs=[['month','This month'],['last','Last month'],['3m','3 months'],['12m','12 months'],['year','This year'],['all','All time']];
+    var html='<div class="pg-seg">'+segs.map(function(s){ return '<button data-r="'+s[0]+'"'+(S.coll===s[0]?' class="on"':'')+'>'+s[1]+'</button>'; }).join('')+'</div>'
+      +'<div class="pg-sum">'
+      +'<div class="pg-k"><span>Collected '+r[2]+'</span><b style="color:#15803d;"><small>AED</small>'+money(tot)+'</b></div>'
+      +'<div class="pg-k"><span>Payments</span><b>'+pays.length+'</b></div>'
+      +'<div class="pg-k"><span>Paid the most</span><b style="font-size:16px;">'+(topC?esc(nameOf(topC))+'<br><small>AED</small>'+money(who[top]):'None yet')+'</b></div>'
+      +'<div class="pg-k"><span>By method</span><b style="font-size:13px;font-weight:400;line-height:1.6;">'+(Object.keys(meth).length?Object.keys(meth).map(function(k){ return esc(k)+': AED '+money(meth[k]); }).join('<br>'):'None yet')+'</b></div></div>'
+      +'<div class="pg-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><h3>Payments received</h3><button class="pg-btn dark" data-newpay="1">+ Record payment</button></div>';
+    if(!pays.length) html+='<div class="pg-empty">No payments recorded for '+r[2]+'.</div>';
+    else html+='<table class="pg-tbl"><thead><tr><th>Date</th><th>Client</th><th class="hide-m">Method</th><th class="hide-m">Reference</th><th class="r">Amount</th></tr></thead><tbody>'
+      +pays.map(function(x){ return '<tr data-c="'+esc(x.c.id)+'"><td>'+fmtD(x.d)+'</td><td><b style="font-weight:600;">'+esc(nameOf(x.c))+'</b>'+(x.c.archived?' <span class="pg-chip">Archived</span>':'')+(x.p.note?'<div style="color:var(--muted);font-size:12px;">'+esc(x.p.note)+'</div>':'')+'</td><td class="hide-m">'+esc(x.p.method||'')+'</td><td class="hide-m">'+esc(x.p.ref||'')+'</td><td class="r" style="color:#15803d;font-weight:600;">AED '+money(x.a)+'</td></tr>'; }).join('')
+      +'</tbody></table>';
+    html+='</div>';
+    box.innerHTML=html;
+    Array.prototype.forEach.call(box.querySelectorAll('.pg-seg button'),function(b){ b.onclick=function(){ S.coll=b.getAttribute('data-r'); drawCollected(box); }; });
+    var np=box.querySelector('[data-newpay]'); if(np) np.onclick=function(){ CancasOps.recordPayment(); };
+    Array.prototype.forEach.call(box.querySelectorAll('tr[data-c]'),function(tr){ tr.onclick=function(){ openC(tr.getAttribute('data-c')); }; });
+  }
+
+  /* ---------- Cloud sync ---------- */
+  var lastCheck=null;
+  function drawSync(box){
+    var pend=[], conf=[]; try{ pend=SYNC.pending(); conf=Object.keys(SYNC.conflicts||{}); }catch(e){}
+    var names=function(ids){ return ids.map(function(id){ var c=all().filter(function(x){ return String(x.id)===String(id); })[0]; return c?nameOf(c):'A client that was removed'; }); };
+    var ok=!pend.length && !conf.length;
+    var html='<div class="pg-card" style="padding:18px 20px;">'
+      +'<div class="pg-ok'+(ok?'':' warn')+'"><i></i>'+(ok?'Everything is saved to the cloud':(pend.length+' client'+(pend.length===1?' has':'s have')+' changes waiting to be saved'))+'</div>'
+      +'<div class="pg-note" style="margin-top:6px;">'+(ok?'Every change you and your team make is saved to the cloud straight away.':'They are kept safely on this device and are sent automatically when the connection works. You can also send them now.')+'</div>';
+    if(pend.length) html+='<ul class="pg-list">'+names(pend).map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('')+'</ul>';
+    if(conf.length) html+='<div class="pg-note" style="margin-top:10px;color:#c42b30;">Changed on another device at the same time: '+esc(names(conf).join(', '))+'. Open the client to choose which version to keep.</div>';
+    html+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">'
+      +(pend.length?'<button class="pg-btn dark" id="sy-send">Send waiting changes now</button>':'')
+      +'<button class="pg-btn'+(pend.length?'':' dark')+'" id="sy-pull">Refresh from cloud</button><span class="pg-note" id="sy-msg" style="align-self:center;">'+(lastCheck?'Last refreshed '+lastCheck.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')+'</span></div></div>'
+      +'<div class="pg-card" style="padding:18px 20px;"><h3 style="margin-top:0;">How it works</h3><ul class="pg-list">'
+      +'<li>Your CRM is stored in your private cloud database and is the same on every device you log in from.</li>'
+      +'<li>Each save also keeps a copy in Save history, so an older version of a client can be restored.</li>'
+      +'<li>If the internet drops, changes wait on the device and are sent as soon as it is back.</li>'
+      +'<li>Only you and the team logins you create can see the data, each with the access you gave them.</li></ul></div>';
+    box.innerHTML=html;
+    var msg=function(t,c){ var m=E('sy-msg'); if(m){ m.textContent=t; m.style.color=c||''; } };
+    var send=E('sy-send'); if(send) send.onclick=function(){ send.disabled=true; msg('Sending…'); Promise.resolve(SYNC.flush()).then(function(){ drawSync(box); }, function(){ msg('Could not reach the cloud. Try again in a moment.','#c42b30'); send.disabled=false; }); };
+    E('sy-pull').onclick=function(){ var b=this; b.disabled=true; msg('Refreshing…');
+      SYNC.pull(function(ok2){ lastCheck=new Date(); if(ok2){ try{ CRM.load(); renderCrmGrid(); updateKpis(); updateEnquiryBadge(); refreshAttention(); }catch(e){} } drawSync(box); if(!ok2) msg('Could not reach the cloud. Try again in a moment.','#c42b30'); }); };
+  }
+
+  /* ---------- helpers ---------- */
+  function openC(id){ try{ openClientProfile(id); }catch(e){} }
+  function wire(box, fns){
+    Array.prototype.forEach.call(box.querySelectorAll('[data-open]'),function(el){ el.onclick=function(){ openC(el.getAttribute('data-open')); }; });
+    Object.keys(fns).forEach(function(k){ Array.prototype.forEach.call(box.querySelectorAll('[data-'+k+']'),function(b){ b.onclick=function(e){ e.stopPropagation(); fns[k](b.getAttribute('data-'+k)); }; }); });
+  }
+
+  /* ---------- route the old pop-up openers to the pages while in the admin ---------- */
+  var _origSettings=null, _settingsArgs=null, _origChatOpen=null, _chatArgs=null;
+  function hook(){
+    if(window.CancasOps && !_origSettings){ _origSettings=CancasOps.openSettings;
+      CancasOps.openSettings=function(){ if(inAdmin()){ _settingsArgs=arguments; if(CancasAdm.state.view==='settings'){ show('settings'); } else CancasAdm.go('settings'); return; } return _origSettings.apply(this, arguments); }; }
+    if(window.CancasChat && !_origChatOpen){ _origChatOpen=CancasChat.open;
+      CancasChat.open=function(){ if(inAdmin()){ _chatArgs=arguments; if(CancasAdm.state.view==='messages'){ _origChatOpen.apply(CancasChat, arguments); } else CancasAdm.go('messages'); return; } return _origChatOpen.apply(this, arguments); }; }
+    if(typeof window.openTodayView==='function' && !window.openTodayView._pg){ var t0=window.openTodayView;
+      window.openTodayView=function(){ if(inAdmin()){ CancasAdm.go('today'); return; } return t0.apply(this, arguments); }; window.openTodayView._pg=true; }
+    if(typeof window.openSyncSetup==='function' && !window.openSyncSetup._pg){ var s0=window.openSyncSetup;
+      window.openSyncSetup=function(){ if(inAdmin()){ CancasAdm.go('sync'); return; } return s0.apply(this, arguments); }; window.openSyncSetup._pg=true; }
+    // the Messages button in the sidebar is a normal page button
+    var cb=E('as-chat'); if(cb && !cb._pg){ cb._pg=true; cb.setAttribute('data-go','messages'); cb.onclick=function(){ CancasAdm.go('messages'); }; var sv=cb.querySelector('svg'); if(sv) sv.removeAttribute('style'); }
+  }
+  setInterval(function(){ hook(); lock(); }, 700); hook();
+
+  /* ---------- lock the public page while the admin is open ---------- */
+  function lock(){ var p=E('admin-panel'), on=!!(p && p.classList.contains('open')) || !!(E('team-panel') && E('team-panel').classList.contains('open'));
+    document.documentElement.classList.toggle('adm-lock', on); }
+  (function watch(){ var p=E('admin-panel'); if(!p || !window.MutationObserver){ return; } new MutationObserver(lock).observe(p,{attributes:true,attributeFilter:['class']}); var t=E('team-panel'); if(t) new MutationObserver(lock).observe(t,{attributes:true,attributeFilter:['class']}); lock(); })();
+
+  return { show:show, leave:leave, refresh:refresh };
 })();
 </script>
 
