@@ -19,6 +19,31 @@
   try{ if(localStorage.getItem('cc_consent')==='granted') window.loadGA(); }catch(e){}
 })();
 </script>
+<!-- Microsoft Clarity: runs for every visitor. Until they accept cookies it runs without cookies;
+     after Accept it may use cookies. It never records the admin CRM (stopped while the admin is open). -->
+<script type="text/javascript">
+(function(){
+  var loaded=false;
+  function inAdmin(){ var p=document.getElementById('admin-panel'); return !!(p && p.classList.contains('open')) || document.body && document.body.classList.contains('adm'); }
+  window.loadClarity=function(){
+    if(loaded || inAdmin()) return; loaded=true;
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrnec20nd8");
+  };
+  // stop recording the moment the admin opens, start again when it closes
+  document.addEventListener('DOMContentLoaded', function(){
+    var p=document.getElementById('admin-panel'); if(!p || !window.MutationObserver) return;
+    new MutationObserver(function(){ if(!loaded || !window.clarity) return; try{ window.clarity(p.classList.contains('open')?'stop':'start'); }catch(e){} }).observe(p,{attributes:true,attributeFilter:['class']});
+  });
+  var ok=false; try{ ok = localStorage.getItem('cc_consent')==='granted'; }catch(e){}
+  window.loadClarity();
+  try{ window.clarity('consentv2',{ad_Storage:'denied', analytics_Storage: ok?'granted':'denied'}); }catch(e){}
+  var _ga=window.loadGA; window.loadGA=function(){ _ga && _ga(); try{ window.clarity && window.clarity('consentv2',{ad_Storage:'denied', analytics_Storage:'granted'}); }catch(e){} };
+})();
+</script>
 <!-- Supabase JS SDK (admin auth + cloud enquiry database) -->
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <meta charset="UTF-8">
@@ -2909,7 +2934,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 </div>
 
 <!-- ADMIN PANEL -->
-<div id="admin-panel">
+<div id="admin-panel" data-clarity-mask="true">
   <div class="admin-topbar">
     <a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none;"><svg style="width:30px;height:30px;animation:navMarkSpin 28s linear infinite;filter:drop-shadow(0 0 6px rgba(74,173,173,0.5));flex-shrink:0;" viewBox="0 0 120 120" fill="none"><defs><radialGradient id="mmapBg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0d2828"/><stop offset="100%" stop-color="#040e0e"/></radialGradient></defs><circle cx="60" cy="60" r="57" fill="url(#mmapBg)"/><circle cx="60" cy="60" r="56" stroke="#4aadad" stroke-width="1.8" fill="none"/><g fill="#4aadad" fill-opacity="0.9"><path d="M60,18 C44,32 44,54 60,64 C76,54 76,32 60,18 Z"/><path d="M60,18 C44,32 44,54 60,64 C76,54 76,32 60,18 Z" transform="rotate(120,60,60)"/><path d="M60,18 C44,32 44,54 60,64 C76,54 76,32 60,18 Z" transform="rotate(240,60,60)"/></g><circle cx="60" cy="33" r="5" fill="#040e0e"/><circle cx="60" cy="33" r="5" fill="#040e0e" transform="rotate(120,60,60)"/><circle cx="60" cy="33" r="5" fill="#040e0e" transform="rotate(240,60,60)"/><circle cx="60" cy="60" r="9" fill="#040e0e"/><circle cx="60" cy="60" r="9" stroke="#4aadad" stroke-width="1.4" fill="none"/><circle cx="60" cy="60" r="3.5" fill="#7dd4d4"/></svg><div style="display:flex;flex-direction:column;line-height:1;"><span style="font-family:'Cinzel',serif;font-weight:700;font-size:13px;letter-spacing:3px;color:#f0ece5;">CANCAS</span><span style="font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:3px;color:#4aadad;text-transform:uppercase;margin-top:2px;">Studio</span></div></a>
     <div class="admin-badge">ADMIN PANEL</div>
@@ -4227,6 +4252,7 @@ window.addEventListener('scroll',()=>{
     <ul>
       <li><strong>Supabase:</strong> secure database for enquiries, client records and agreements.</li>
       <li><strong>Web3Forms:</strong> delivers contact-form messages to our inbox.</li>
+      <li><strong>Microsoft:</strong> Microsoft Clarity, which shows us how visitors use the site, such as clicks, scrolling and where people get stuck, so we can improve it. It runs for every visitor, but only uses cookies if you accept them. Clarity hides what you type into forms.</li>
       <li><strong>Google:</strong> Google Analytics (only if you accept cookies), and Google's Gemini AI, which writes the chat assistant's replies. Messages you type in the chat are sent to Gemini to generate a reply.</li>
       <li><strong>WhatsApp / email providers:</strong> when you choose to contact us there.</li>
     </ul>
