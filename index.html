@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* Stop other websites showing this site inside a frame (clickjacking) */(function(){if(window.top===window.self)return;try{if(window.top.location.hostname===location.hostname)return;}catch(e){}document.documentElement.style.display="none";try{window.top.location.replace(location.href);}catch(e){}})();</script>
 <!-- Google Analytics 4 (GA4) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
 <!-- #35: Google Analytics only loads AFTER the visitor accepts cookies (choice saved in localStorage 'cc_consent') -->
@@ -47,7 +48,7 @@
 })();
 </script>
 <!-- Supabase JS SDK (admin auth + cloud enquiry database) -->
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -6746,8 +6747,8 @@ function autoBackupOnSave() {
 
   function ensurePdfmake(cb){
     if(window.pdfMake&&window.pdfMake.createPdf)return cb();
-    var a=document.createElement("script");a.src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js";
-    a.onload=function(){var b=document.createElement("script");b.src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js";b.onload=cb;document.head.appendChild(b);};
+    var a=document.createElement("script");a.src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js";a.integrity="sha384-VFQrHzqBh5qiJIU0uGU5CIW3+OWpdGGJM9LBnGbuIH2mkICcFZ7lPd/AAtI7SNf7";a.crossOrigin="anonymous";
+    a.onload=function(){var b=document.createElement("script");b.src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js";b.integrity="sha384-/RlQG9uf0M2vcTw3CX7fbqgbj/h8wKxw7C3zu9/GxcBPRKOEcESxaxufwRXqzq6n";b.crossOrigin="anonymous";b.onload=cb;document.head.appendChild(b);};
     document.head.appendChild(a);
   }
   // read live values from the open client profile
